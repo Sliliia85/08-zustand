@@ -50,7 +50,7 @@ export const fetchNoteById = async (id: string): Promise<Note> => {
   return response.data;
 };
 
-export const createNote = async (newNote: Omit<Note, 'id' | 'createdAt'>): Promise<Note> => {
+export const createNote = async (newNote: Omit<Note, 'id' | 'createdAt' | 'updatedAt'>): Promise<Note> => {
   const response = await axiosInstance.post<Note>('/notes', newNote);
   return response.data;
 };

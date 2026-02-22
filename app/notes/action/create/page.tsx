@@ -10,7 +10,7 @@ export const metadata: Metadata = {
         description: 'A dedicated space to capture your ideas.',
         url: 'https://vercel.com/liliia-simbukhovas-projects/08-zustand',
         siteName: 'NoteHub',
-        images: [{ url: '' }], type: 'website',
+        images: [{ url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg' }], type: 'website',
     },
 };
 
