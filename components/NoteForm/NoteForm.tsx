@@ -4,18 +4,19 @@ import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-hot-toast';
 import { createNote } from '../../lib/api';
-import { useNoteStore } from '@/stores/useNoteStore';
+
 import css from './NoteForm.module.css';
+import { useNoteStore } from '@/stores/useNoteStore';
 
 export default function NoteForm() {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { draft, setDraft, resetDraft } = useNoteStore();
+  const { draft, setDraft, clearDraft } = useNoteStore();
 
   const createNoteMutation = useMutation({
     mutationFn: createNote, onSuccess: () => {
       toast.success('Note created successfully!');
-      queryClient.invalidateQueries({ queryKey: ['notes'] }); resetDraft();
+      queryClient.invalidateQueries({ queryKey: ['notes'] }); clearDraft();
       router.push('/notes/filter/all');
     }, onError: (error: Error) => { toast.error(`Error: ${ error.message }`); },
   });
@@ -39,7 +40,9 @@ const handleChange = (e: any) => { setDraft({ [e.target.name]: e.target.value })
         <option value="Meeting">Meeting</option> <option value="Shopping">Shopping</option>
       </select>
       </label>
-      <button type="submit" className={css.button}>Create Note</button>
+      <div style={{ display: 'flex', gap: '10px' }}>
+        <button type="submit" className={css.button}>Create Note</button>
+        <button type="button" className={css.button} onClick={() => router.back()}>Cancel</button> </div>
     </form>
   );
 }

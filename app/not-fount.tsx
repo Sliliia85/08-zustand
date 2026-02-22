@@ -13,8 +13,8 @@ export default function NotFound() {
 }
 
 export const metadata: Metadata = {
-  title: '404 - Not Found',
-  description: 'The page you are looking for does not exist.',
+  title: '404 - Page Not Found | Notes App',
+  description: 'Sorry, but the page you are looking for does not exist on Notes App.',
   openGraph: {
     title: '404 - Not Found',
     description: 'The page you are looking for does not exist.',  

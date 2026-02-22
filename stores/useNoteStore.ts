@@ -9,14 +9,14 @@ interface NoteDraft {
 
 interface NoteState {
     draft: NoteDraft;
-    setDraft: (update: Partial<NoteDraft>) => void; resetDraft: () => void;
+    setDraft: (update: Partial<NoteDraft>) => void; clearDraft: () => void;
 }
+ const initialDraft: NoteDraft = { title: '', content: '', tag: 'Todo', };
 
 export const useNoteStore = create<NoteState>()(
-    persist((set) => ({
-        draft: { title: '', content: '', tag: 'Personal' },
-        setDraft: (update) => set((state) => ({ draft: { ...state.draft, ...update } })),
-        resetDraft: () => set(
-            { draft: { title: '', content: '', tag: 'Personal' } }),
-    }),
-        { name: 'note-draft-storage' }));
+    persist((set) => (
+        {
+            draft: initialDraft, setDraft: (update) => set((state) => (
+                { draft: { ...state.draft, ...update }, })),
+            clearDraft: () => set({ draft: initialDraft }),
+        }), { name: 'note-draft-storage' }));
