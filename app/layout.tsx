@@ -4,16 +4,40 @@ import './globals.css';
 import { Header } from '@/components/Header/Header';
 import { Footer } from '@/components/Footer/Footer';
 import TanStackProvider from '@/components/TanStackProvider/TanStackProvider';
+import { Roboto } from 'next/font/google';
+
+const roboto = Roboto({
+  subsets: ['latin', 'cyrillic'], 
+  weight: ['400', '700'],
+  variable: '--font-roboto', 
+  display: 'swap', 
+});
+
 
 export const metadata: Metadata = {
-  title: 'NoteHub',
+  title: 'Notes App',
   description: 'Manage your notes efficiently',
+  openGraph: {
+    title: 'Notes App',
+    description: 'Manage your notes efficiently',
+    url: 'https://notes-app.com',
+    siteName: 'Notes App',
+    images: [
+      {
+        url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Notes App Open Graph Image',
+      },
+    ],
+    type: 'website',
+  },
 };
 
 export default function RootLayout({ children, modal }: {children: React.ReactNode;modal?: React.ReactNode;}) {
   return (
-    <html lang="en">
-      <body style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <html lang="en" className={roboto.variable}>
+      <body className={roboto.className} style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
         <TanStackProvider>
           <Header />
           <main style={{ flex: 1 }}>

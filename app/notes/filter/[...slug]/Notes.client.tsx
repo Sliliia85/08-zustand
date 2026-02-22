@@ -6,12 +6,11 @@ import { useQuery } from '@tanstack/react-query';
 import { useDebounce } from 'use-debounce';
 import css from './Notes.module.css'; 
 import { fetchNotes } from '@/lib/api';
+import Link from 'next/link';
 
 import SearchBox from '@/components/SearchBox/SearchBox';
 import Pagination from '@/components/Pagination/Pagination';
 import NoteList from '@/components/NoteList/NoteList';
-import NoteForm from '@/components/NoteForm/NoteForm';
-import Modal from '@/components/Modal/Modal';
 
 const NOTES_PER_PAGE = 12;
 interface NotesClientProps {
@@ -21,7 +20,7 @@ interface NotesClientProps {
 export default function NotesClient({ activeTag }: NotesClientProps) {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [showModal, setShowModal] = useState<boolean>(false);
+ 
 
   const [debouncedSearchQuery] = useDebounce(searchQuery, 500);
 
@@ -45,22 +44,13 @@ console.log(data)
       <div className={css.container}>
         <Toaster position="top-right" />
         
-        <header className={css.toolbar}>
-         
-          <SearchBox onSearch={handleSearch} value={searchQuery} />
-          
-          {totalPages > 1 && (
-            <Pagination
-              pageCount={totalPages}
-              onPageChange={handlePageChange}
-              currentPage={currentPage}
-            />
-          )}
-          
-          <button className={css.createButton} onClick={() => setShowModal(true)}>
-            Create note +
-          </button>
-        </header>
+        <header className={css.toolbar}> <SearchBox onSearch={handleSearch} value={searchQuery} />
+
+{totalPages > 1 && ( <Pagination pageCount={totalPages} onPageChange={handlePageChange} currentPage={currentPage} /> )}
+
+ <Link href="/notes/action/create" className={css.createButton}>Create note +</Link>
+
+</header>
         
         {isLoading && <p>Loading, please wait...</p>}
         {isError && <p>Error fetching notes.</p>}
@@ -73,11 +63,7 @@ console.log(data)
           <p>No notes found.</p>
         )}
         
-        {showModal && (
-          <Modal onClose={() => setShowModal(false)}>
-            <NoteForm onClose={() => setShowModal(false)} />
-          </Modal>
-        )}
+      
       </div>
     </main>
   );
